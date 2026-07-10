@@ -1,0 +1,65 @@
+# Python
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Environment files
+.env
+.env.*
+*.local
+
+# Android / Gradle
+**/build/
+**/.gradle/
+**/local.properties
+**/captures/
+*.iml
+
+# Generated output
+generated/*
+!generated/.gitkeep
+cache/*
+!cache/.gitkeep
+
+# Voice data and derived audio
+voices/**/*.wav
+voices/**/*.mp3
+voices/**/*.flac
+voices/**/*.m4a
+voices/**/*.aac
+voices/**/*.ogg
+voices/**/*.opus
+voices/**/speaker_cache/
+voices/**/embeddings/
+voices/**/cache/
+voices/**/generated/
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Model weights and downloads
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.safetensors
+
+# OS files
+.DS_Store
+Thumbs.db
+
