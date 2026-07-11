@@ -11,9 +11,8 @@ Updated: 2026-07-10
 | 5. API mocked behavior | VERIFIED PASS | `10` automated API tests passed, including caching and failure handling. |
 | 6. Real API speech response | VERIFIED PASS | `/speak` returned HTTP `200`, MIME `audio/wav`, and a valid 24 kHz mono WAV of `3.425` seconds. |
 | 7. Style-specific experiments | BLOCKED | Only neutral references are currently available; other style directories need recordings. |
-| 8. Android build and installation | BLOCKED | Android Studio, SDK, Java/JDK, and ADB were missing during audit. |
-| 9. Android end-to-end playback | BLOCKED | Depends on the Android toolchain and a connected emulator or phone. |
-| 6. Android build and installation | BLOCKED | Android Studio, SDK, Java/JDK, and ADB were missing during audit. |
-| 7. Android end-to-end playback | BLOCKED | Depends on a real reference recording, Android toolchain, and a connected emulator or phone. |
+| 8. Android build and installation | VERIFIED PASS for build, BLOCKED for install | `android-app/:app:assembleDebug` completed successfully; no booted device is currently available. |
+| 9. Android end-to-end playback | BLOCKED | The local AVD stays `offline` in `adb devices`; a physical phone or a bootable emulator is still needed. |
+| 10. Multi-style request mapping | BLOCKED | The Android UI and service mapping exist, but non-neutral recordings are still missing. |
 
 The service is intentionally CPU-only. No public network binding was enabled.

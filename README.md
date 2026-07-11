@@ -22,19 +22,18 @@ Put private recordings under `voices/jr/<style>/`. Audio files are ignored by Gi
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-$env:TTS_HOME = "$PWD\cache\tts-models"
-$env:COQUI_TOS_AGREED = "1"
-uvicorn --app-dir tts-service service:app --host 127.0.0.1 --port 8765
+.\scripts\start-tts.ps1
+.\scripts\build-android.ps1
+.\scripts\install-android.ps1
 ```
 
-Then check `http://127.0.0.1:8765/health`. Add your private WAV recordings
-under `voices/jr/<style>/` before calling `/speak`.
+Then check `http://127.0.0.1:8765/health`. For emulator testing, the app defaults to `10.0.2.2`; for a physical phone, pass `-ApiBaseUrl http://<pc-lan-ip>:8765/` to `scripts\build-android.ps1`.
 
 ## Status
 
 - Environment audit: done
-- Tool installation: XTTS Python environment and FFmpeg installed; Android tools pending
+- Tool installation: XTTS Python environment, Android toolchain, and FFmpeg installed
 - XTTS model: loaded successfully on CPU
-- XTTS real synthesis: waiting for private reference recordings
-- XTTS service: mocked API smoke test passed; full voice test pending recordings
-- Android app: not started
+- XTTS real synthesis: pass for neutral reference
+- XTTS service: mocked API smoke test passed; real API smoke test passed
+- Android app: built successfully; install remains blocked until a device or booted emulator is available
